@@ -1,7 +1,7 @@
 from sqlalchemy import Column, Integer, String
-from dao.database import Base
+from dao.database import Base 
 
-class StudentData (Base):
+class StudentData(Base):
     __tablename__ = 'student_lw'
 
     student_id: Column(Integer(primary_key=True, index=True))
