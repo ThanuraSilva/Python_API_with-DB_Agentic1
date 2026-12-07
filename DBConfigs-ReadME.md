@@ -1,4 +1,4 @@
-# Manual
+# DB Configuration Manual
 
 Explanations of how each part of this project works.
 
@@ -66,13 +66,13 @@ These bring in the three SQLAlchemy tools the file uses: the engine, the session
 
 This is the address of your database. Read it piece by piece:
 
-| Part | Meaning |
-|---|---|
-| `mysql` | the kind of database |
-| `+pymysql` | the driver that talks to it (the `PyMySQL` package) |
-| `root:mysql` | username `root`, password `mysql` |
+| Part               | Meaning                                                 |
+| ------------------ | ------------------------------------------------------- |
+| `mysql`          | the kind of database                                    |
+| `+pymysql`       | the driver that talks to it (the `PyMySQL` package)   |
+| `root:mysql`     | username `root`, password `mysql`                   |
 | `localhost:3306` | the server is on this computer, on MySQL's default port |
-| `student_db` | the database to use |
+| `student_db`     | the database to use                                     |
 
 General format:
 
@@ -98,11 +98,11 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 This is a **factory**: every call to `SessionLocal()` gives you a new **session**. A session is your workspace for one job, such as one API request. You add, query, update and delete through it.
 
-| Setting | What it does |
-|---|---|
-| `bind=engine` | Sessions get their connections from your engine. |
-| `autocommit=False` | Nothing is saved permanently until you call `db.commit()`. If something goes wrong, `db.rollback()` leaves the database unchanged. |
-| `autoflush=False` | SQLAlchemy won't send pending changes to MySQL in the background before each query. Changes go when you commit, which is easier to follow while learning. |
+| Setting              | What it does                                                                                                                                              |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bind=engine`      | Sessions get their connections from your engine.                                                                                                          |
+| `autocommit=False` | Nothing is saved permanently until you call `db.commit()`. If something goes wrong, `db.rollback()` leaves the database unchanged.                    |
+| `autoflush=False`  | SQLAlchemy won't send pending changes to MySQL in the background before each query. Changes go when you commit, which is easier to follow while learning. |
 
 ### 5. `Base`
 
@@ -146,19 +146,3 @@ def save_student(student: Student, db: Session = Depends(get_db)):
 ```
 
 When a request arrives, FastAPI runs `get_db()` up to `yield` and passes `db` into your route. When the route finishes, it runs the `finally` part, which closes the session and returns the connection to the pool.
-
-### Common problem: "Access denied for user 'root'@'localhost'"
-
-```
-Access denied for user 'root'@'localhost' (using password: YES)
-```
-
-MySQL rejected the username or password in `DATABASE_URL`. On Ubuntu, `root` usually signs in with `sudo mysql` and has no password at all, so `root:mysql` fails.
-
-**Fix:** create your own user for the app (see the **Database (MySQL)** section in [README.md](README.md)), then change the URL:
-
-```
-mysql+pymysql://student_user:your_password@localhost:3306/student_db
-```
-
-> **Tip:** don't type passwords directly into the code. Put them in a `.env` file, read them with `python-dotenv`, and add `.env` to `.gitignore` so they never end up on GitHub.
