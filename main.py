@@ -12,6 +12,7 @@ app = FastAPI(
 
 app.include_router(student_router)
 
+@app.get("/")
 def heart_beat():
     return {"message":"Student API is working"}
 

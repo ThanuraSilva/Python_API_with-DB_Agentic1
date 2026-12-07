@@ -2,7 +2,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 DATABASE_URL = (
-    "mysql+pymysql://root:thanu@2026@localhost:3306/agentic_1_class"
+    "mysql+mysqlconnector://root:thanu%402026@localhost:3306/agentic_1_class"
 
 )
 
@@ -20,8 +20,8 @@ SessionLocal = sessionmaker(
 Base = declarative_base()
 
 def get_db():
-    db = SessionLocal
+    db = SessionLocal()
     try:
         yield db
     finally:
-        print("DB Opts Finalized")  
+        db.close()  

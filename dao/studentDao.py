@@ -7,7 +7,7 @@ class StudentDao:
 
 
     # Save Data
-    def saveData(self,student:StudentData) -> StudentData:
+    def save(self,student:StudentData) -> StudentData:
         self.db.add(student)
         self.db.commit()
         self.db.refresh(student)

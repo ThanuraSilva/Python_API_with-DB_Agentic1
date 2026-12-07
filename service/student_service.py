@@ -24,13 +24,13 @@ class StudentService:
         saved = self.student_dao.save(self._to_entity(student))
         return self._to_dto(saved)
 
-    def get_student(self, student_id: str) -> Student:
+    def get_student(self, student_id: int) -> Student:
         entity = self.student_dao.find_by_id(student_id)
         if entity is None:
             raise ValueError("Student not found")
         return self._to_dto(entity)
 
-    def update_student(self, student_id: str, student: Student) -> Student:
+    def update_student(self, student_id: int, student: Student) -> Student:
         entity = self.student_dao.find_by_id(student_id)
         if entity is None:
             raise ValueError("Student not found")
@@ -43,7 +43,7 @@ class StudentService:
 
         return self._to_dto(self.student_dao.update(entity))
 
-    def delete_student(self, student_id: str) -> dict:
+    def delete_student(self, student_id: int) -> dict:
         entity = self.student_dao.find_by_id(student_id)
         if entity is None:
             raise ValueError("Student not found")

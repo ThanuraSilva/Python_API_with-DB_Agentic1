@@ -24,7 +24,7 @@ def save_student(student: Student, service: StudentService = Depends(get_student
 
 
 @router.get("/{student_id}")
-def get_student(student_id: str, service: StudentService = Depends(get_student_service)):
+def get_student(student_id: int, service: StudentService = Depends(get_student_service)):
     try:
         return service.get_student(student_id)
     except ValueError as e:
@@ -32,7 +32,7 @@ def get_student(student_id: str, service: StudentService = Depends(get_student_s
 
 
 @router.patch("/{student_id}")
-def update_student(student_id: str, student: Student, service: StudentService = Depends(get_student_service)):
+def update_student(student_id: int, student: Student, service: StudentService = Depends(get_student_service)):
     try:
         updated = service.update_student(student_id, student)
     except ValueError as e:
@@ -41,7 +41,7 @@ def update_student(student_id: str, student: Student, service: StudentService = 
 
 
 @router.delete("/{student_id}")
-def delete_student(student_id: str, service: StudentService = Depends(get_student_service)):
+def delete_student(student_id: int, service: StudentService = Depends(get_student_service)):
     try:
         return service.delete_student(student_id)
     except ValueError as e:
